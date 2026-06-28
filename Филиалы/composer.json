@@ -1,0 +1,23 @@
+{
+    "name": "zormenu/kausar",
+    "description": "Kausar cafe digital menu — Slim PHP API",
+    "type": "project",
+    "require": {
+        "php": ">=8.1",
+        "php-di/php-di": "^7.0",
+        "slim/slim": "^4.14",
+        "slim/psr7": "^1.7"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "scripts": {
+        "start": "php -S localhost:8080 -t public"
+    }
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <title>Админ — кіру</title>
+</head>
+<body data-page="login">
+
+<div class="top-band">
+  <div style="position:relative;z-index:1;text-align:center;padding-top:18px;">
+    <img class="admin-header-logo admin-login-logo" src="{{ADMIN_LOGO_URL}}" alt="Zor Menu">
+  </div>
+</div>
+
+<div class="main">
+  <div class="avatar-wrap">
+    <div class="avatar"><i class="ti ti-lock" aria-hidden="true"></i></div>
+  </div>
+
+  <div class="page-title">Админ панельге кіру</div>
+  <div class="page-sub">Логин мен парольді енгізіңіз</div>
+
+  <div class="login-card">
+    <div class="error-msg" id="errorMsg">
+      <i class="ti ti-alert-circle"></i>
+      <span id="errorText">Логин немесе пароль қате</span>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="loginInput"><i class="ti ti-user"></i> Логин</label>
+      <input class="field-input" id="loginInput" type="text" placeholder="admin" autocomplete="username" autocapitalize="none">
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="passInput"><i class="ti ti-key"></i> Пароль</label>
+      <div class="input-wrap">
+        <input class="field-input" id="passInput" type="password" placeholder="••••••" autocomplete="current-password">
+        <button class="eye-btn" id="eyeBtn" type="button" aria-label="Көрсету"><i class="ti ti-eye" id="eyeIcon"></i></button>
+      </div>
+    </div>
+
+    <button class="btn-login" id="loginBtn" type="button">
+      <span class="btn-text"><i class="ti ti-login"></i> Кіру</span>
+      <div class="spinner"></div>
+    </button>
+  </div>
+
+  <div class="footer-note"><i class="ti ti-shield-lock"></i> Тек кафе иесіне арналған</div>
+</div>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/auth.js"></script>
+</body>
+</html>

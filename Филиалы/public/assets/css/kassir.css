@@ -1,0 +1,155 @@
+@import url('povar.css');
+
+.cashier-tabs,
+.kitchen-section-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--white);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  position: sticky;
+  top: 76px;
+  z-index: 9;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cashier-tab,
+.kitchen-section-tab {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: var(--cream);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 10px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+
+.cashier-tab.active,
+.kitchen-section-tab.active {
+  background: var(--orange-main);
+  color: #fff;
+}
+
+.order-total {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: var(--orange-deep);
+  margin-bottom: 12px;
+}
+
+.order-phone {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-body);
+  margin-bottom: 8px;
+}
+
+.order-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-unpaid {
+  padding: 14px 10px;
+  border: none;
+  border-radius: 10px;
+  background: #EF4444;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn-paid {
+  padding: 14px 10px;
+  border: none;
+  border-radius: 10px;
+  background: var(--green);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn-restore {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--orange-main);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.btn-unpaid:active,
+.btn-paid:active,
+.btn-restore:active {
+  transform: scale(0.98);
+}
+
+.btn-unpaid:disabled,
+.btn-paid:disabled,
+.btn-restore:disabled {
+  opacity: 0.85;
+  cursor: default;
+}
+
+.order-card-exit-unpaid {
+  border-color: #EF4444;
+  box-shadow: 0 4px 24px rgba(239, 68, 68, 0.25);
+}
+
+.order-card-done {
+  opacity: 0.92;
+}
+
+.order-card-done .order-card-head {
+  background: #ECFDF5;
+}
+
+.order-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.order-badge.paid {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.order-badge.unpaid {
+  background: #FEE2E2;
+  color: #B91C1C;
+}
+
+.order-badge.ready {
+  background: #DBEAFE;
+  color: #1D4ED8;
+}

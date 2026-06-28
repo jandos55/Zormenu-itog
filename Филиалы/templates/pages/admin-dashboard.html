@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <title>Админ панель</title>
+</head>
+<body data-page="admin-dashboard">
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <img class="admin-header-logo" src="{{ADMIN_LOGO_URL}}" alt="Zor Menu">
+    </div>
+    <button type="button" class="header-save-btn" onclick="saveAll()"><i class="ti ti-device-floppy"></i> Сақтау</button>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <div class="tabs-bar" id="tabsBar">
+    <button type="button" class="tab-btn active" onclick="switchTab('header', this)"><i class="ti ti-home"></i> Шапка</button>
+    <button type="button" class="tab-btn" onclick="switchTab('branches', this)"><i class="ti ti-building-store"></i> Филиалдар</button>
+    <button type="button" class="tab-btn" onclick="switchTab('menu', this)"><i class="ti ti-tools-kitchen-2"></i> Мәзір</button>
+    <button type="button" class="tab-btn" onclick="switchTab('report', this)"><i class="ti ti-chart-bar"></i> Есеп</button>
+    <button type="button" class="tab-btn" onclick="switchTab('info', this)"><i class="ti ti-map-pin"></i> Байланыс</button>
+    <button type="button" class="tab-btn" onclick="switchTab('why', this)"><i class="ti ti-star"></i> Блоктар</button>
+    <button type="button" class="tab-btn tab-logout" id="logoutBtn"><i class="ti ti-logout"></i> Шығу</button>
+  </div>
+</div>
+
+<section class="section active" id="tab-header">
+  <div style="height:16px"></div>
+  <div class="admin-card">
+    <div class="admin-card-title"><i class="ti ti-photo"></i> Лого және атау</div>
+    <div class="field-group">
+      <label class="field-label">Лого</label>
+      <div class="logo-upload-wrap">
+        <div class="logo-preview" onclick="document.getElementById('logoFileInput').click()">
+          <img id="logoImg" src="" alt="" style="display:none">
+          <span id="logoEmoji"><i class="ti ti-tools-kitchen-2" style="font-size:24px;color:var(--orange-main)"></i></span>
+        </div>
+        <div class="logo-upload-info">
+          <button type="button" class="btn-upload" onclick="document.getElementById('logoFileInput').click()"><i class="ti ti-upload"></i> Жүктеу</button>
+          <p>JPEG, макс 300×300 px</p>
+        </div>
+      </div>
+      <input type="file" accept="image/*" id="logoFileInput" class="hidden-file" onchange="uploadLogo(event)">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Кафе атауы</label>
+      <input type="text" class="field-input" id="cafeName">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Қысқа сипаттама</label>
+      <input type="text" class="field-input" id="cafeSubtitle">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tab-branches">
+  <div style="height:16px"></div>
+  <div class="admin-card">
+    <div class="admin-card-title"><i class="ti ti-building-store"></i> Филиалдар</div>
+    <p class="branch-admin-hint">Әр филиалға жеке WhatsApp. 2GIS сілтемесін қойсаңыз — координат автоматты алынады, клиентке «Сізге жақын» филиал шығады. Бір филиал болса — таңдау көрінбейді.</p>
+    <div id="branchesContainer"></div>
+    <button type="button" class="btn-add-dish" style="width:100%;justify-content:center;padding:12px;margin-top:8px" onclick="addBranch()">
+      <i class="ti ti-plus"></i> Жаңа филиал
+    </button>
+  </div>
+</section>
+
+<section class="section" id="tab-menu">
+  <div style="height:16px"></div>
+  <div class="section-divider">Мәзір бөлімдері</div>
+  <div id="categoriesContainer"></div>
+  <button type="button" class="btn-add-dish" style="width:100%;justify-content:center;padding:12px;margin-bottom:16px" onclick="addCategory()">
+    <i class="ti ti-plus"></i> Жаңа бөлім
+  </button>
+</section>
+
+<section class="section" id="tab-report">
+  <div style="height:16px"></div>
+
+  <div class="crm-hero">
+    <div class="crm-hero-top">
+      <div>
+        <div class="crm-hero-label"><i class="ti ti-chart-dots-3"></i> Аналитика</div>
+        <div class="crm-hero-title">Тапсырыс есебі</div>
+      </div>
+      <button type="button" class="crm-refresh-btn" id="reportRefreshBtn" aria-label="Жаңарту">
+        <i class="ti ti-refresh"></i>
+      </button>
+    </div>
+    <div class="crm-kpi-grid" id="reportKpiGrid">
+      <div class="crm-kpi">
+        <div class="crm-kpi-icon"><i class="ti ti-cash"></i></div>
+        <div class="crm-kpi-val" id="kpiTodayRevenue">—</div>
+        <div class="crm-kpi-lbl">Бүгінгі табыс</div>
+      </div>
+      <div class="crm-kpi">
+        <div class="crm-kpi-icon"><i class="ti ti-receipt"></i></div>
+        <div class="crm-kpi-val" id="kpiTodayOrders">—</div>
+        <div class="crm-kpi-lbl">Тапсырыс саны</div>
+      </div>
+      <div class="crm-kpi">
+        <div class="crm-kpi-icon"><i class="ti ti-receipt-2"></i></div>
+        <div class="crm-kpi-val" id="kpiAvgCheck">—</div>
+        <div class="crm-kpi-lbl">Орташа чек</div>
+      </div>
+      <div class="crm-kpi">
+        <div class="crm-kpi-icon"><i class="ti ti-flame"></i></div>
+        <div class="crm-kpi-val crm-kpi-val--sm" id="kpiTopDish">—</div>
+        <div class="crm-kpi-lbl">Топ тағам</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-grid crm-period-grid" id="reportPeriodCards">
+    <button type="button" class="report-card crm-period-card active" data-period="daily">
+      <div class="report-card-label"><i class="ti ti-sun"></i> Күндік</div>
+      <div class="report-card-total" id="reportDailyTotal">—</div>
+      <div class="report-card-meta" id="reportDailyCount">0 тапсырыс</div>
+    </button>
+    <button type="button" class="report-card crm-period-card" data-period="weekly">
+      <div class="report-card-label"><i class="ti ti-calendar-week"></i> Апталық</div>
+      <div class="report-card-total" id="reportWeeklyTotal">—</div>
+      <div class="report-card-meta" id="reportWeeklyCount">0 тапсырыс</div>
+      <div class="crm-growth" id="reportWeeklyGrowth"></div>
+    </button>
+    <button type="button" class="report-card crm-period-card" data-period="monthly">
+      <div class="report-card-label"><i class="ti ti-calendar-month"></i> Айлық</div>
+      <div class="report-card-total" id="reportMonthlyTotal">—</div>
+      <div class="report-card-meta" id="reportMonthlyCount">0 тапсырыс</div>
+      <div class="crm-growth" id="reportMonthlyGrowth"></div>
+    </button>
+  </div>
+
+  <div class="crm-panel" id="reportPanelDaily">
+    <div class="crm-panel-head">
+      <div class="crm-panel-title"><i class="ti ti-calendar"></i> Күндік күнтізбе</div>
+      <div class="crm-month-nav">
+        <button type="button" class="crm-month-btn" id="calPrevMonth" aria-label="Алдыңғы ай"><i class="ti ti-chevron-left"></i></button>
+        <span class="crm-month-label" id="calMonthLabel">—</span>
+        <button type="button" class="crm-month-btn" id="calNextMonth" aria-label="Келесі ай"><i class="ti ti-chevron-right"></i></button>
+      </div>
+    </div>
+    <div class="crm-cal-legend">
+      <span><i class="crm-dot crm-dot--high"></i> Жоғары</span>
+      <span><i class="crm-dot crm-dot--medium"></i> Орташа</span>
+      <span><i class="crm-dot crm-dot--low"></i> Төмен</span>
+    </div>
+    <div class="crm-cal-body">
+      <div class="crm-cal-weekdays">
+        <span>Дс</span><span>Сс</span><span>Ср</span><span>Бс</span><span>Жм</span><span>Сб</span><span>Жс</span>
+      </div>
+      <div class="crm-calendar" id="reportCalendar">
+        <div class="report-empty crm-cal-msg">Жүктелуде...</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="crm-panel crm-panel--hidden" id="reportPanelChart">
+    <div class="crm-panel-head">
+      <div class="crm-panel-title" id="chartPanelTitle"><i class="ti ti-chart-line"></i> Табыс графигі</div>
+      <div class="crm-panel-head-right">
+        <div class="crm-month-nav crm-month-nav--chart" id="chartMonthNav" hidden>
+          <button type="button" class="crm-month-btn" id="chartPrevMonth" aria-label="Алдыңғы ай"><i class="ti ti-chevron-left"></i></button>
+          <span class="crm-month-label" id="chartMonthLabel">—</span>
+          <button type="button" class="crm-month-btn" id="chartNextMonth" aria-label="Келесі ай"><i class="ti ti-chevron-right"></i></button>
+        </div>
+        <div class="crm-growth-badge" id="chartGrowthBadge"></div>
+      </div>
+    </div>
+    <div class="crm-chart-wrap">
+      <canvas id="reportChart"></canvas>
+    </div>
+    <div class="crm-chart-stats" id="chartStats"></div>
+  </div>
+
+  <div class="crm-insights">
+    <div class="crm-insight-card crm-insight-card--wide">
+      <div class="crm-insight-head"><i class="ti ti-building-store"></i> Филиалдар есебі</div>
+      <div class="crm-insight-body" id="reportBranchStats">
+        <div class="report-empty">Жүктелуде...</div>
+      </div>
+    </div>
+    <div class="crm-insight-card">
+      <div class="crm-insight-head"><i class="ti ti-clock"></i> Пик уақыт</div>
+      <div class="crm-insight-body crm-peak-body" id="reportPeakHour">
+        <div class="crm-peak-time">—</div>
+        <div class="crm-peak-meta">тапсырыс жоқ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="crm-sheet-overlay" id="reportDayOverlay"></div>
+<div class="crm-sheet" id="reportDaySheet">
+  <div class="crm-sheet-handle" aria-hidden="true"></div>
+  <div class="crm-sheet-head">
+    <div class="crm-sheet-head-info">
+      <div class="crm-sheet-title" id="dayModalTitle">Тапсырыстар</div>
+      <div class="crm-sheet-sub" id="dayModalSub"></div>
+    </div>
+    <button type="button" class="crm-sheet-close" id="dayModalClose" aria-label="Жабу"><i class="ti ti-x"></i></button>
+  </div>
+  <div class="crm-sheet-summary" id="dayModalSummary"></div>
+  <div class="crm-sheet-list-type-wrap" id="dayModalListTypeWrap">
+    <div class="crm-sheet-list-type-tabs">
+      <button type="button" class="crm-list-type-tab active" data-list-type="orders">Тапсырыстар</button>
+      <button type="button" class="crm-list-type-tab" data-list-type="returns">Возвраттар</button>
+    </div>
+  </div>
+  <div class="crm-sheet-branch-tabs-wrap" id="dayModalBranchTabsWrap" hidden>
+    <div class="crm-sheet-branch-tabs" id="dayModalBranchTabs"></div>
+  </div>
+  <div class="crm-sheet-body" id="dayModalOrders">
+    <div class="report-empty">Жүктелуде...</div>
+  </div>
+</div>
+
+<section class="section" id="tab-info">
+  <div style="height:16px"></div>
+  <div class="admin-card">
+    <div class="admin-card-title"><i class="ti ti-map-pin"></i> Мекенжай және байланыс</div>
+    <div class="field-group"><label class="field-label">Мекенжай</label><input class="field-input" id="infoAddress" type="text"></div>
+    <div class="field-group"><label class="field-label">Жұмыс уақыты</label><input class="field-input" id="infoHours" type="text"></div>
+    <div class="field-group"><label class="field-label">Телефон</label><input class="field-input phone-field" id="infoPhone" type="tel" placeholder="7 777 777 77 77"></div>
+    <div class="field-group"><label class="field-label">Жеткізу</label><input class="field-input" id="infoDelivery" type="text"></div>
+    <div class="field-group"><label class="field-label">Мин. тапсырыс</label><input class="field-input" id="infoMinOrder" type="text"></div>
+    <div class="field-group"><label class="field-label">Жеткізу ескертпесі</label><textarea class="field-input" id="infoDeliveryNote" rows="3"></textarea></div>
+    <div class="field-group"><label class="field-label">WhatsApp (тапсырыс)</label><input class="field-input phone-field" id="infoWhatsapp" type="tel" placeholder="7 777 777 77 77"></div>
+    <div class="field-group"><label class="field-label">Футер мәтіні</label><input class="field-input" id="infoFooter" type="text" placeholder="© 2025 Kausar — ..."></div>
+  </div>
+</section>
+
+<section class="section" id="tab-why">
+  <div style="height:16px"></div>
+  <div class="admin-card">
+    <div class="admin-card-title"><i class="ti ti-star"></i> «Неге бізді таңдайды?» — 4 блок</div>
+    <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;line-height:1.4">Басты бет пен доставка бетінде көрінеді.</p>
+    <div id="whyEditor"></div>
+  </div>
+</section>
+
+<div class="save-bar">
+  <button type="button" class="btn-save-main" onclick="saveAll()"><i class="ti ti-device-floppy"></i> Барлығын сақтау</button>
+</div>
+
+<div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+<input type="file" accept="image/*" id="catImgInput" class="hidden-file">
+<input type="file" accept="image/*" id="dishImgInput" class="hidden-file">
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/auth.js"></script>
+<script src="/assets/js/admin.js"></script>
+</body>
+</html>

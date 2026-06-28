@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/dostavka.css">
+  <title>Доставка</title>
+</head>
+<body data-page="dostavka">
+
+<header class="header">
+  <div class="logo-wrap">
+    <div class="header-top">
+      <div class="logo-icon" id="delivLogoWrap">
+        <span class="logo-fallback" id="delivLogoFallback"><i class="ti ti-tools-kitchen-2"></i></span>
+        <img id="delivLogoImg" alt="" hidden>
+      </div>
+      <h1 class="cafe-name" id="delivCafeName">—</h1>
+    </div>
+    <p class="cafe-subtitle" id="delivCafeSubtitle">—</p>
+  </div>
+  <div class="cart-fab" id="cartFab">
+    <i class="ti ti-shopping-cart" style="font-size:22px;color:#fff"></i>
+    <div class="cart-badge" id="cartBadge">0</div>
+  </div>
+</header>
+
+<section class="branch-bar-section" id="branchBarSection" hidden>
+  <div class="branch-bar-inner" id="branchBarInner"></div>
+</section>
+
+<section class="section-menu">
+  <p class="section-label">Мәзір бөлімдері</p>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<section class="info-section">
+  <div id="branchInfoList"></div>
+</section>
+
+<section class="why-section">
+  <div class="why-title">Неге бізді таңдайды?</div>
+  <div class="why-list" id="whyList"></div>
+</section>
+
+<footer class="footer">© 2025 <span>Kausar</span></footer>
+
+<div class="overlay" id="panelOverlay" onclick="closePanel()"></div>
+<div class="panel" id="dishPanel">
+  <div class="panel-header">
+    <div class="panel-handle"></div>
+    <button type="button" class="panel-back" onclick="closePanel()">‹</button>
+    <div class="panel-title-wrap">
+      <div class="panel-cat-name" id="panelTitle">—</div>
+      <div class="panel-count" id="panelCount">—</div>
+    </div>
+    <div class="panel-emoji" id="panelEmoji"></div>
+  </div>
+  <div class="panel-body" id="panelBody"></div>
+</div>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header" id="cartHeader">
+    <div class="cart-handle"></div>
+    <button type="button" class="panel-back" onclick="cartBack()">‹</button>
+    <div class="cart-header-title" id="cartHeaderTitle"><i class="ti ti-shopping-cart"></i> Қоржын</div>
+    <button type="button" class="cart-clear-btn" id="cartClearBtn" onclick="requestClearCart()" hidden aria-label="Қоржынды тазалау">
+      <i class="ti ti-trash"></i>
+    </button>
+  </div>
+  <div class="cart-scroll" id="cartScroll">
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-footer" id="cartFooter"></div>
+  </div>
+</div>
+
+<div class="cart-confirm-overlay" id="cartConfirmOverlay" hidden>
+  <div class="cart-confirm-box" role="dialog" aria-labelledby="cartConfirmTitle" aria-modal="true">
+    <div class="cart-confirm-icon"><i class="ti ti-trash"></i></div>
+    <div class="cart-confirm-title" id="cartConfirmTitle">Қоржынды тазалау керек пе?</div>
+    <div class="cart-confirm-text">Барлық тағамдар жойылады. Сенімдісіз бе?</div>
+    <div class="cart-confirm-actions">
+      <button type="button" class="cart-confirm-cancel" onclick="hideClearCartConfirm()">Жоқ</button>
+      <button type="button" class="cart-confirm-ok" onclick="confirmClearCart()">Иә, тазалау</button>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/dostavka.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <title>Мәзір</title>
+</head>
+<body data-page="menu">
+
+<header class="header">
+  <div class="logo-wrap">
+    <div class="logo-icon" id="menuLogoWrap">
+      <span class="logo-fallback" id="menuLogoFallback"><i class="ti ti-tools-kitchen-2"></i></span>
+      <img id="menuLogoImg" alt="" hidden>
+    </div>
+    <h1 class="cafe-name" id="menuCafeName">—</h1>
+    <p class="cafe-subtitle" id="menuCafeSubtitle">—</p>
+  </div>
+</header>
+
+<section class="section-menu">
+  <p class="section-label">Мәзір бөлімдері</p>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<section class="info-section">
+  <div id="branchInfoList"></div>
+</section>
+
+<section class="why-section">
+  <div class="why-title">Неге бізді таңдайды?</div>
+  <div class="why-list" id="whyList"></div>
+</section>
+
+<footer class="footer">© 2025 <span>Kausar</span> — Барлық құқықтар қорғалған</footer>
+
+<div class="panel-overlay" id="panelOverlay"></div>
+<div class="panel" id="dishPanel">
+  <div class="panel-header">
+    <button type="button" class="panel-back" aria-label="Жабу">‹</button>
+    <div class="panel-title-wrap">
+      <div class="panel-category-name" id="panelTitle">—</div>
+      <div class="panel-count" id="panelCount">—</div>
+    </div>
+    <div class="panel-emoji-big" id="panelEmoji"></div>
+  </div>
+  <div class="panel-body" id="panelBody"></div>
+</div>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/menu.js"></script>
+</body>
+</html>

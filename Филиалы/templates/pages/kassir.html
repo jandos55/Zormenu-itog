@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/kassir.css">
+  <title>Кассир — тапсырыстар</title>
+</head>
+<body data-page="kassir">
+
+<header class="kitchen-header">
+  <div class="kitchen-header-inner">
+    <div class="kitchen-icon"><i class="ti ti-cash-register"></i></div>
+    <div>
+      <h1 class="kitchen-title" id="cashierBranchName">Кассир</h1>
+      <p class="kitchen-sub" id="cashierStatus">Жүктелуде...</p>
+    </div>
+  </div>
+  <div class="kitchen-header-right">
+    <span class="kitchen-conn warn" id="cashierConn" title="Байланыс"></span>
+    <div class="kitchen-clock" id="cashierClock"></div>
+  </div>
+</header>
+
+<nav class="cashier-tabs" id="cashierTabs">
+  <button type="button" class="cashier-tab active" data-section="pending">Тапсырыстар</button>
+  <button type="button" class="cashier-tab" data-section="paid">Төленген</button>
+  <button type="button" class="cashier-tab" data-section="unpaid">Төленбеген</button>
+</nav>
+
+<main class="kitchen-main" id="cashierOrders">
+  <div class="kitchen-loading">Тапсырыстар жүктелуде...</div>
+</main>
+
+<div class="order-flash" id="orderFlash" hidden></div>
+
+<div class="sound-banner" id="soundBanner">
+  <span>🔔 Дыбыс өшірулі — жаңа тапсырыс естілмейді</span>
+  <button type="button" id="soundEnableBtn">Дыбысты қосу</button>
+</div>
+
+<div class="kitchen-start-overlay" id="kitchenStartOverlay">
+  <div class="kitchen-start-card">
+    <div class="kitchen-start-icon"><i class="ti ti-cash-register"></i></div>
+    <h2>Кассир режимі</h2>
+    <p>Жаңа тапсырыс келгенде дыбыс шығуы үшін «Бастау» батырмасын басыңыз</p>
+    <button type="button" id="kitchenStartBtn">Бастау</button>
+  </div>
+</div>
+
+<audio id="orderBeep" preload="auto" playsinline hidden></audio>
+
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/kassir.js"></script>
+</body>
+</html>
